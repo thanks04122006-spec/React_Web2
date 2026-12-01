@@ -1,0 +1,90 @@
+.webtoon-main > .webtoon-chat {
+    max-width: 900px;
+    margin-top: clamp(16px, 4vw, 42px);
+}
+
+.webtoon-chat-window {
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--surface);
+    box-shadow: 0 14px 40px var(--detail-shadow);
+}
+
+.webtoon-chat-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px clamp(14px, 3vw, 26px);
+    border-bottom: 1px solid var(--line);
+    border-radius: 21px 21px 0 0;
+    background: linear-gradient(115deg, var(--hover), var(--surface));
+}
+
+.webtoon-chat-header h1 { margin: 0; }
+.webtoon-chat-header p { margin: 4px 0 0; font-size: .85rem; }
+.webtoon-chat-avatar {
+    display: block;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    padding: 2px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--surface);
+    object-fit: contain;
+}
+.webtoon-chat-header .webtoon-chat-avatar { width: 54px; height: 54px; padding: 4px; }
+
+.webtoon-chat-log {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: clamp(300px, 53vh, 580px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 20px clamp(12px, 3vw, 26px);
+    background: var(--canvas);
+    background-image: radial-gradient(var(--line) .75px, transparent .75px);
+    background-size: 18px 18px;
+}
+
+.webtoon-message-row { display: flex; align-items: flex-start; gap: 8px; align-self: flex-start; max-width: min(86%, 620px); }
+.webtoon-message-row.is-user { align-self: flex-end; }
+.webtoon-message {
+    min-width: 0;
+    padding: 11px 15px;
+    border: 1px solid var(--line);
+    border-radius: 4px 16px 16px;
+    background: var(--selected-surface);
+    overflow-wrap: anywhere;
+}
+.webtoon-message-row.is-user .webtoon-message { border-radius: 16px 4px 16px 16px; background: var(--user-message); }
+.webtoon-message p { margin: 0; line-height: 1.55; white-space: pre-wrap; }
+.webtoon-chat-recommendation { max-width: 160px; margin-top: 10px; }
+
+.webtoon-chat-compose { display: grid; gap: 10px; padding: 14px clamp(12px, 3vw, 22px); }
+.webtoon-chat-error { margin: 0; padding: 8px 12px; border-radius: 9px; background: var(--saved-surface); color: var(--saved-ink); }
+.webtoon-chat-suggestions { display: flex; flex-wrap: wrap; gap: 6px; }
+.webtoon-chat-form { display: flex; gap: 8px; }
+.webtoon-chat-form input, .webtoon-chat-form button, .webtoon-chat-suggestions button, .webtoon-chat-recommendation button {
+    padding: 9px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+}
+.webtoon-chat-form input { flex: 1; min-width: 0; color: var(--ink); }
+.webtoon-chat-form button { white-space: nowrap; }
+.webtoon-chat .webtoon-chat-recommendation button { width: 100%; margin-top: 6px; padding: 5px; font-size: .8rem; }
+.webtoon-chat .webtoon-chat-suggestions button {
+    padding: 6px 10px;
+    border-radius: 999px;
+    color: var(--link);
+    font-size: .8rem;
+}
+.webtoon-chat-suggestions button:hover, .webtoon-chat-recommendation button:hover { background: var(--hover); }
+
+@media (max-width: 600px) {
+    .webtoon-chat-header { padding-block: 12px; }
+    .webtoon-chat-log { height: clamp(240px, 44vh, 400px); }
+    .webtoon-message-row { max-width: 94%; }
+}

@@ -45,14 +45,14 @@ import reportWebVitals from './reportWebVitals';
 // import SingupDialog from "./13/ex3/SingupDialog";
 // import ProfileCard from "./13/ex4/ProfileCard";
 // import DarkOrLight from "./14/DarkOrLight";
-import ShoppingInfo from "./14/ShoppingInfo/ShoppingInfo";
+import WebtoonArchive from "./Final_Test/WebtoonArchive";
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
 // setInterval(() => {
      root.render(
             <React.StrictMode>
-                <ShoppingInfo />
+                <WebtoonArchive />
             </React.StrictMode>
         );
 //     },1000

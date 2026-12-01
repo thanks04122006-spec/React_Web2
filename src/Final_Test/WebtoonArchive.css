@@ -1,0 +1,324 @@
+.webtoon-app {
+    --page-gutter: clamp(14px, 2.5vw, 32px);
+    --archive-width: 1160px;
+    --blue: #2148e8;
+    --ink: #151633;
+    --line: #dadbe8;
+    --canvas: #faf8f3;
+    --surface: #fff;
+    --card-line: #bebfd5;
+    --hover: #edefff;
+    --soft-surface: #eeedfb;
+    --track: #e5e7fa;
+    --link: #2148e8;
+    --focus: #7651d6;
+    --star: #9a6800;
+    --detail-surface: rgb(255 255 255 / 70%);
+    --detail-shadow: rgb(21 22 51 / 18%);
+    --saved-surface: #fce8ef;
+    --saved-line: #ecb5c7;
+    --saved-ink: #89264d;
+    --heart: #dc84a4;
+    --heart-active: #b83265;
+    --selected-surface: #ebe4ff;
+    --selected-line: #9d85e7;
+    --user-message: #ffefac;
+    color-scheme: light;
+    min-height: 100vh;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: "Malgun Gothic", system-ui, sans-serif;
+}
+
+:root:has(.webtoon-app[data-theme="dark"]) { color-scheme: dark; }
+
+.webtoon-app[data-theme="dark"] {
+    --blue: #4564e7;
+    --ink: #f3f1fa;
+    --line: #3d4055;
+    --canvas: #11121b;
+    --surface: #1b1e2b;
+    --card-line: #484c63;
+    --hover: #2c3250;
+    --soft-surface: #262a3d;
+    --track: #303650;
+    --link: #aabaff;
+    --focus: #bda6ff;
+    --star: #ffd477;
+    --detail-surface: rgb(21 23 34 / 70%);
+    --detail-shadow: rgb(0 0 0 / 42%);
+    --saved-surface: #4b263a;
+    --saved-line: #8e526e;
+    --saved-ink: #ffbbd6;
+    --heart: #e391b1;
+    --heart-active: #ff88b6;
+    --selected-surface: #33284d;
+    --selected-line: #aa91e5;
+    --user-message: #47391e;
+    color-scheme: dark;
+}
+
+.webtoon-app *, .webtoon-app *::before, .webtoon-app *::after { box-sizing: border-box; }
+.webtoon-app button, .webtoon-app input { font: inherit; }
+.webtoon-app button { color: inherit; cursor: pointer; }
+.webtoon-app button:disabled { opacity: .5; cursor: default; }
+.webtoon-app :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+.webtoon-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(160px, 300px) auto;
+    align-items: center;
+    gap: 12px 20px;
+    padding: 10px var(--page-gutter);
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+}
+.webtoon-header .webtoon-brand, .webtoon-header nav button {
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    white-space: nowrap;
+    font-weight: 700;
+}
+.webtoon-header .webtoon-brand { padding-left: 0; text-align: left; }
+.webtoon-brand span { color: var(--link); }
+.webtoon-header nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    padding: 3px;
+    overflow-x: auto;
+}
+.webtoon-header nav button { display: inline-flex; flex: none; align-items: center; gap: 6px; font-size: .9rem; }
+.webtoon-header nav button:hover { background: var(--hover); }
+.webtoon-header nav button[aria-current="page"] { background: var(--blue); color: white; }
+.webtoon-header .webtoon-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 9px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    white-space: nowrap;
+    font-size: .85rem;
+}
+.webtoon-theme-toggle[aria-pressed="true"], .webtoon-theme-toggle:hover { background: var(--hover); }
+.webtoon-theme-toggle span { color: var(--link); }
+
+.webtoon-main { padding: 0 var(--page-gutter) 60px; }
+.webtoon-main > * { max-width: 1072px; margin-left: auto; margin-right: auto; }
+.webtoon-main h1 { font-size: clamp(1.35rem, 2.2vw, 1.8rem); margin: 0; }
+.webtoon-main > .webtoon-banner {
+    max-width: var(--archive-width);
+    margin-top: 14px;
+    min-height: 50px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background-color: var(--hover);
+    background-image: linear-gradient(90deg, var(--hover) 46%, transparent 85%), var(--banner-art);
+    background-position: right center;
+    background-size: 100% 100%, auto 100%;
+    background-repeat: no-repeat;
+}
+.webtoon-banner span { background: #ffe45e; color: #151633; padding: 2px 7px; border-radius: 12px; font-size: .7rem; font-weight: 700; }
+.webtoon-banner h2 { margin: 0; font-size: 1rem; }
+.webtoon-banner p { font-size: .83rem; margin: 0; }
+.webtoon-search { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.webtoon-search input, .webtoon-search button {
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink);
+}
+.webtoon-search input { flex: 1; width: 100%; min-width: 0; }
+.webtoon-search button { flex: none; white-space: nowrap; }
+.webtoon-search input::-webkit-search-cancel-button { display: none; }
+.webtoon-search-count { color: var(--link); font-size: .9rem; }
+.webtoon-section-heading, .webtoon-section-heading > div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+}
+.webtoon-section-heading { justify-content: space-between; margin-top: 24px; margin-bottom: 18px; }
+.webtoon-sort { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .87rem; }
+.webtoon-sort label { display: flex; align-items: center; gap: 3px; cursor: pointer; }
+.webtoon-discovery-option { display: inline-flex; align-items: center; gap: 5px; font-size: .9rem; }
+.webtoon-main > .webtoon-fortune-card { max-width: var(--archive-width); margin-top: 20px; }
+.webtoon-fortune-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 20px;
+    padding: 12px 16px;
+    border: 1px solid var(--selected-line);
+    border-radius: 14px;
+    background: var(--selected-surface);
+}
+.webtoon-fortune-card h2 { margin: 0; font-size: 1rem; }
+.webtoon-fortune-card h2 span { color: var(--star); }
+.webtoon-fortune-card p { margin: 4px 0; font-size: .86rem; }
+.webtoon-app .webtoon-fortune-button { padding: 8px 14px; border: 1px solid var(--blue); border-radius: 10px; font-weight: 700; }
+.webtoon-app input[type="checkbox"] { accent-color: var(--blue); width: 16px; height: 16px; flex: none; }
+
+.webtoon-main > .webtoon-genre-tabs {
+    display: flex;
+    gap: 8px;
+    max-width: var(--archive-width);
+    margin-top: 16px;
+    padding: 5px 5px 7px;
+    overflow-x: auto;
+}
+.webtoon-app .webtoon-genre-button {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 3px 12px 3px 7px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+}
+.webtoon-genre-button strong { font-size: .87rem; }
+.webtoon-app .webtoon-genre-button[aria-pressed="true"] { border-color: var(--link); background: var(--hover); color: var(--link); }
+.webtoon-genre-all, .webtoon-genre-icon { display: block; width: 32px; height: 32px; }
+.webtoon-genre-all { color: var(--link); font-size: 1.2rem; line-height: 32px; }
+.webtoon-genre-icon { object-fit: contain; transition: transform 180ms ease-out; }
+@media (hover: hover) {
+    .webtoon-genre-button:hover .webtoon-genre-icon { transform: scale(1.2); }
+}
+.webtoon-genre-button:focus-visible .webtoon-genre-icon { transform: scale(1.2); }
+@media (prefers-reduced-motion: reduce) {
+    .webtoon-genre-icon { transition: none; }
+}
+.webtoon-main > .webtoon-archive-wide,
+.webtoon-main > .webtoon-work-grid { max-width: var(--archive-width); }
+.webtoon-work-grid { display: flex; flex-wrap: wrap; gap: 32px 18px; }
+.webtoon-work-grid > .webtoon-work-card { flex: 1 1 150px; max-width: 200px; }
+.webtoon-work-card {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--card-line);
+    border-radius: 14px;
+    background: var(--surface);
+    text-align: center;
+}
+.webtoon-work-card img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: contain; background: var(--soft-surface); }
+.webtoon-source-cover { display: grid; place-items: center; aspect-ratio: 4 / 5; background: var(--soft-surface); }
+.webtoon-source-cover img { width: 52%; aspect-ratio: 1; object-fit: contain; }
+.webtoon-work-info { padding: 5px 8px 7px; }
+.webtoon-work-info h2 { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .95rem; }
+.webtoon-work-info a { color: var(--link); text-underline-offset: 2px; }
+.webtoon-work-select {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-weight: inherit !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.webtoon-work-select::after { content: ""; position: absolute; inset: 0; }
+.webtoon-work-card:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
+.webtoon-work-card:has(.webtoon-work-select):hover { border-color: var(--blue); }
+.webtoon-work-info p { margin: 2px 0 0; font-size: .82rem; }
+.webtoon-work-info p > span:first-child { color: var(--star); }
+.webtoon-rating-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.webtoon-panel { padding: clamp(16px, 4vw, 30px); background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+.webtoon-panel h2 { margin: 0 0 18px; font-size: 1.25rem; }
+.webtoon-work-card:has(.webtoon-work-select[aria-expanded="true"]) { border-color: var(--blue); }
+.webtoon-library-empty button {
+    padding: 11px 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+}
+.webtoon-heart {
+    display: inline-block;
+    font-family: "Segoe UI Symbol", sans-serif;
+    font-size: 1.15em;
+    line-height: 1;
+    transform: scaleX(1.42);
+}
+.webtoon-library-status { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; }
+.webtoon-library-status select {
+    padding: 7px 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+}
+.webtoon-library-empty { text-align: center; }
+.webtoon-library-empty p { margin-top: 0; }
+.webtoon-work-info .webtoon-library-badge {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    background: var(--soft-surface);
+    color: var(--ink);
+    font-size: .75rem;
+}
+.webtoon-app button.webtoon-primary { background: var(--blue); color: white; border-color: var(--blue); }
+@media (max-width: 1023px) {
+    .webtoon-header { grid-template-columns: minmax(0, 1fr) minmax(160px, 1fr) auto; gap: 6px 12px; }
+    .webtoon-header nav { grid-column: 1 / -1; grid-row: 2; }
+    .webtoon-search { grid-column: 2; grid-row: 1; }
+    .webtoon-theme-toggle { grid-column: 3; grid-row: 1; }
+}
+
+@media (min-width: 1024px) {
+    .webtoon-work-grid { column-gap: 12px; }
+    .webtoon-work-grid > .webtoon-work-card {
+        flex: 0 0 calc((100% - 108px) / 10);
+        max-width: none;
+    }
+    .webtoon-genre-works { column-gap: 8px; }
+    .webtoon-genre-works > .webtoon-work-card {
+        display: grid;
+        flex-basis: calc((100% - 40px) / 6);
+        grid-template-rows: minmax(0, 1fr) auto;
+        aspect-ratio: 3 / 4;
+    }
+    .webtoon-genre-works > .webtoon-work-card > img,
+    .webtoon-genre-works > .webtoon-work-card > .webtoon-source-cover {
+        height: 100%;
+        min-height: 0;
+        aspect-ratio: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .webtoon-header { grid-template-columns: minmax(0, 1fr) auto; gap: 5px 8px; }
+    .webtoon-header nav { grid-row: 2; }
+    .webtoon-header nav button { padding-inline: 7px; }
+    .webtoon-search { grid-column: 1 / -1; grid-row: 3; }
+    .webtoon-theme-toggle { grid-column: 2; }
+    .webtoon-main { padding-bottom: 38px; }
+    .webtoon-main > .webtoon-genre-tabs { gap: 6px; }
+    .webtoon-banner p { display: none; }
+    .webtoon-work-grid { column-gap: 12px; }
+    .webtoon-work-grid > .webtoon-work-card { flex-basis: 125px; }
+}

@@ -1,0 +1,60 @@
+.webtoon-detail.webtoon-panel {
+    position: fixed;
+    z-index: 3;
+    inset: 0 0 0 auto;
+    width: min(100%, clamp(440px, 42vw, 720px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin: 0;
+    padding: clamp(24px, 4vw, 52px);
+    border-width: 0 0 0 1px;
+    border-radius: 0;
+    background: var(--detail-surface);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 34px var(--detail-shadow);
+}
+.webtoon-detail-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.webtoon-detail .webtoon-detail-header h2 { margin: 0; font-size: clamp(1.5rem, 2.3vw, 2rem); overflow-wrap: anywhere; }
+.webtoon-detail-close {
+    flex: 0 0 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    font-size: 1.75rem !important;
+    line-height: 1;
+}
+.webtoon-detail-cover { width: min(100%, 240px); margin-bottom: 18px; }
+.webtoon-detail-fortune {
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    border: 1px solid var(--selected-line);
+    border-radius: 12px;
+    background: var(--selected-surface);
+}
+.webtoon-detail-fortune strong span { color: var(--star); }
+.webtoon-detail-fortune p { margin: 4px 0 0; line-height: 1.6; }
+.webtoon-detail-cover > img { display: block; width: 100%; max-height: 310px; object-fit: contain; object-position: left center; border-radius: 8px; }
+.webtoon-detail-meta { margin: 0 0 24px; font-size: 1rem; }
+.webtoon-detail h3 { margin: 0 0 8px; font-size: 1.25rem; }
+.webtoon-detail-description { margin: 0 0 24px; font-size: 1.0625rem; line-height: 1.75; }
+.webtoon-read-link { display: inline-block; padding: 12px 20px; border-radius: 10px; background: var(--blue); color: white; font-weight: 700; text-decoration: none; }
+.webtoon-read-link:hover { text-decoration: underline; }
+.webtoon-detail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.webtoon-save-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+}
+.webtoon-save-button[aria-pressed="true"] { background: var(--saved-surface); border-color: var(--saved-line); color: var(--saved-ink); }
+.webtoon-save-button .webtoon-heart { color: var(--heart); }
+.webtoon-save-button[aria-pressed="true"] .webtoon-heart { color: var(--heart-active); }
+.webtoon-detail-status { margin-top: 16px; }
+
+@media (max-width: 600px) {
+    .webtoon-detail.webtoon-panel { width: min(100%, 440px); padding: 20px; }
+}
